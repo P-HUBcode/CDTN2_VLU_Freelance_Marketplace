@@ -333,10 +333,7 @@ export async function deleteUserByAdmin(userId, confirmEmail) {
     } catch (e) {}
   }
 
-  const endpoint = import.meta.env.DEV
-    ? `http://localhost:5000/api/admin/users/${encodeURIComponent(userId)}`
-    : `/api/admin/users/${encodeURIComponent(userId)}`;
-  const res = await fetch(endpoint, {
+  const res = await fetch(`http://localhost:5000/api/admin/users/${encodeURIComponent(userId)}`, {
     method: 'DELETE',
     headers: {
       'Content-Type': 'application/json',
